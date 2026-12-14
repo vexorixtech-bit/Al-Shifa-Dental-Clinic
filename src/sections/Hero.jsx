@@ -8,16 +8,16 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Al Shifa Dental Clinic"
-      className="relative w-full overflow-hidden bg-brand-100"
+      className="relative h-[calc(100svh-80px)] min-h-[320px] w-full overflow-hidden bg-brand-100"
     >
       <img
         src="/images/hero.jpg"
         alt="Dentist caring for a patient at a bright, modern dental clinic"
-        className="absolute left-1/2 top-0 h-full w-[90%] -translate-x-1/2 object-cover object-center"
+        className="absolute inset-0 h-full w-[90%] left-1/2 -translate-x-1/2 object-cover object-center"
         fetchPriority="high"
       />
 
-      <div className="absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-2xl border border-white/60 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-md sm:left-6 sm:top-6">
+      <div className="absolute left-6 top-6 z-10 max-w-[calc(100%-3rem)] rounded-2xl border border-white/70 bg-white/95 px-5 py-4 shadow-lg backdrop-blur-md sm:left-10 sm:top-10 lg:left-30 lg:top-12">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-900">
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
