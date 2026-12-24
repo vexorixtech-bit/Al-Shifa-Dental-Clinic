@@ -1,21 +1,41 @@
+// import {
+//   AlertCircle,
+//   ArrowUpRight,
+//   CheckCircle2,
+//   ChevronDown,
+//   Clock,
+//   MapPin,
+//   Phone,
+//   Send,
+// } from 'lucide-react'
+// import { forwardRef, useImperativeHandle, useState } from 'react'
+// import Reveal from '../components/Reveal'
+// import SectionHeading from '../components/SectionHeading'
+// import { ToothMark, WhatsAppIcon } from '../components/icons'
+// import {
+//   buildWhatsAppHref,
+//   clinic,
+//   directionsUrl,
+//   treatmentOptions,
+//   whatsappHref,
+// } from '../data/clinic'
+
 import {
   AlertCircle,
-  ArrowUpRight,
+  CalendarDays,
   CheckCircle2,
   ChevronDown,
   Clock,
-  MapPin,
   Phone,
   Send,
 } from 'lucide-react'
 import { forwardRef, useImperativeHandle, useState } from 'react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
-import { ToothMark, WhatsAppIcon } from '../components/icons'
+import { WhatsAppIcon } from '../components/icons'
 import {
   buildWhatsAppHref,
-  clinic,
-  directionsUrl,
+  getClinicStatus,
   treatmentOptions,
   whatsappHref,
 } from '../data/clinic'
@@ -129,6 +149,7 @@ const Contact = forwardRef(function Contact(_props, ref) {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(null)
   const today = getTodayISO()
+  const { openNow, todayHours } = getClinicStatus()
 
   useImperativeHandle(
     ref,
@@ -207,385 +228,350 @@ const Contact = forwardRef(function Contact(_props, ref) {
       <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
         <Reveal>
           <SectionHeading
-            align="center"
-            label="Contact Us"
-            title={
-              <>
-                Book your visit
-                <span className="italic text-brand-700"> to Al Shifa.</span>
-              </>
-            }
-            description="Send an appointment enquiry or reach us directly. We’ll help you find a time that works for you."
+          align="center"
+          label="Plan Your Visit"
+          title={
+          <>
+          Visiting Hours
+          <span className="italic text-brand-700"> & Appointments.</span>
+          </>
+          }
+          description="Check our clinic hours and send an appointment enquiry. We’ll be happy to help."
           />
         </Reveal>
 
-        <div className="mt-12 grid items-start gap-6 lg:mt-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
-          <Reveal>
-            <div className="rounded-[2rem] border border-brand-900/10 bg-white p-5 shadow-[0_25px_70px_-50px_rgba(46,16,101,0.6)] sm:p-7 lg:p-8">
-              {submitted ? (
-                <div className="flex min-h-[540px] flex-col justify-center rounded-[1.5rem] bg-emerald-50/70 p-5 sm:p-8">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-emerald-600 shadow-sm ring-1 ring-emerald-600/10">
-                    <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-                  </span>
+        <div className="mt-12 grid items-start gap-6 lg:mt-14 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8">
+          
+<Reveal>
+  <div className="relative overflow-hidden rounded-[2rem] bg-brand-900 p-6 text-white shadow-[0_30px_80px_-45px_rgba(30,10,70,0.9)] sm:p-8">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-brand-700/30 blur-3xl"
+    />
 
-                  <h3 className="mt-5 font-display text-[2.1rem] leading-tight text-brand-950">
-                    Thank you, {submitted.firstName}.
-                  </h3>
-                  <p className="mt-2.5 max-w-md text-[13px] leading-6 text-slate-600">
-                    Your enquiry has been validated in the browser. Nothing was
-                    sent to a server — to confirm your appointment, send these
-                    details on WhatsApp or call the clinic.
-                  </p>
+    <div className="relative">
+      <span className="flex items-center gap-3">
+        <span className="h-px w-7 bg-brand-300/60" />
+        <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-200">
+          Plan Your Visit
+        </span>
+      </span>
 
-                  <dl className="mt-5 space-y-2 rounded-2xl border border-emerald-700/10 bg-white p-4 text-[12px]">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="text-slate-500">Preferred date</dt>
-                      <dd className="font-semibold text-brand-950">
-                        {submitted.date}
-                      </dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="text-slate-500">Treatment</dt>
-                      <dd className="text-right font-semibold text-brand-950">
-                        {submitted.treatment}
-                      </dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="text-slate-500">Phone</dt>
-                      <dd className="font-semibold text-brand-950">
-                        {submitted.phone}
-                      </dd>
-                    </div>
-                  </dl>
+      <h3 className="mt-4 font-display text-[2.2rem] leading-tight text-white">
+        Visiting Hours
+      </h3>
 
-                  <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                    <a
-                      href={submitted.whatsappHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0e7a4d] px-5 py-3.5 text-[12.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a6340]"
-                    >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Send details on WhatsApp
-                    </a>
-                    <a
-                      href="tel:+919742376208"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-900/10 bg-white px-5 py-3.5 text-[12.5px] font-semibold text-brand-900 transition-colors hover:bg-brand-50"
-                    >
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                      Call clinic
-                    </a>
-                  </div>
+      <p className="mt-2 text-[12px] leading-5 text-brand-100/70">
+        We’re here to provide you with comfortable and personalised dental care.
+      </p>
 
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="mt-5 self-start text-[11px] font-semibold text-brand-900/70 underline decoration-brand-900/20 underline-offset-4 transition-colors hover:text-brand-900"
-                  >
-                    Make another enquiry
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-brand-900/[0.07] pb-5">
-                    <div>
-                      <h3 className="font-display text-[1.9rem] leading-none text-brand-950">
-                        Appointment enquiry
-                      </h3>
-                      <p className="mt-2 text-[12px] text-slate-500">
-                        Share a few details and we’ll help you find a time.
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-brand-50 px-3 py-1.5 text-[8.5px] font-bold uppercase tracking-[0.14em] text-brand-800">
-                      Frontend only
-                    </span>
-                  </div>
+      <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.07] p-4">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-brand-200">
+            <CalendarDays className="h-5 w-5" aria-hidden="true" />
+          </span>
 
-                  <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="mt-6"
-                    aria-label="Appointment enquiry form"
-                  >
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field
-                        id="contact-name"
-                        label="Patient Name"
-                        error={errors.name}
-                      >
-                        <input
-                          id="contact-name"
-                          name="name"
-                          type="text"
-                          value={form.name}
-                          onChange={(event) =>
-                            updateField('name', event.target.value)
-                          }
-                          autoComplete="name"
-                          placeholder="Your full name"
-                          maxLength={60}
-                          aria-invalid={Boolean(errors.name)}
-                          aria-describedby={
-                            errors.name ? 'contact-name-error' : undefined
-                          }
-                          className={fieldClasses(Boolean(errors.name))}
-                        />
-                      </Field>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-200">
+              Today's Status
+            </p>
+            <p className="mt-1 text-[13px] font-semibold text-white">
+              {openNow ? 'Open Now' : 'Currently Closed'}
+            </p>
+          </div>
 
-                      <Field
-                        id="contact-phone"
-                        label="Phone Number"
-                        error={errors.phone}
-                      >
-                        <input
-                          id="contact-phone"
-                          name="phone"
-                          type="tel"
-                          inputMode="tel"
-                          value={form.phone}
-                          onChange={(event) =>
-                            updateField('phone', event.target.value)
-                          }
-                          autoComplete="tel"
-                          placeholder="10-digit mobile number"
-                          maxLength={16}
-                          aria-invalid={Boolean(errors.phone)}
-                          aria-describedby={
-                            errors.phone ? 'contact-phone-error' : undefined
-                          }
-                          className={fieldClasses(Boolean(errors.phone))}
-                        />
-                      </Field>
+          <span
+            className={`ml-auto h-2.5 w-2.5 rounded-full ${
+              openNow ? 'bg-emerald-400' : 'bg-rose-400'
+            }`}
+          />
+        </div>
 
-                      <Field
-                        id="contact-date"
-                        label="Preferred Date"
-                        error={errors.date}
-                      >
-                        <input
-                          id="contact-date"
-                          name="date"
-                          type="date"
-                          min={today}
-                          value={form.date}
-                          onChange={(event) =>
-                            updateField('date', event.target.value)
-                          }
-                          aria-invalid={Boolean(errors.date)}
-                          aria-describedby={
-                            errors.date ? 'contact-date-error' : undefined
-                          }
-                          className={fieldClasses(Boolean(errors.date))}
-                        />
-                      </Field>
+        <div className="mt-4 border-t border-white/10 pt-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-200">
+            Today's Timings
+          </p>
+          <p className="mt-2 text-[13px] font-medium text-white">
+            {todayHours}
+          </p>
+        </div>
+      </div>
 
-                      <Field
-                        id="contact-treatment"
-                        label="Treatment / Consultation"
-                        error={errors.treatment}
-                      >
-                        <div className="relative">
-                          <select
-                            id="contact-treatment"
-                            name="treatment"
-                            value={form.treatment}
-                            onChange={(event) =>
-                              updateField('treatment', event.target.value)
-                            }
-                            aria-invalid={Boolean(errors.treatment)}
-                            aria-describedby={
-                              errors.treatment
-                                ? 'contact-treatment-error'
-                                : undefined
-                            }
-                            className={`${fieldClasses(
-                              Boolean(errors.treatment),
-                            )} appearance-none pr-10 ${
-                              form.treatment ? '' : 'text-slate-500'
-                            }`}
-                          >
-                            <option value="">Select a treatment</option>
-                            {treatmentOptions.map((treatment) => (
-                              <option key={treatment} value={treatment}>
-                                {treatment}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown
-                            className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-900/40"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </Field>
-                    </div>
+      <div className="mt-5 space-y-4">
+        <div className="flex items-start gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-brand-200">
+            <Clock className="h-4 w-4" aria-hidden="true" />
+          </span>
 
-                    <div className="mt-4">
-                      <Field
-                        id="contact-message"
-                        label="Message"
-                        optional
-                        error={errors.message}
-                        hint="Tell us anything that would help us prepare for your visit."
-                      >
-                        <textarea
-                          id="contact-message"
-                          name="message"
-                          rows={4}
-                          value={form.message}
-                          onChange={(event) =>
-                            updateField('message', event.target.value)
-                          }
-                          placeholder="Optional message"
-                          maxLength={500}
-                          aria-invalid={Boolean(errors.message)}
-                          aria-describedby={
-                            errors.message
-                              ? 'contact-message-error'
-                              : 'contact-message-hint'
-                          }
-                          className={`${fieldClasses(
-                            Boolean(errors.message),
-                          )} resize-none`}
-                        />
-                      </Field>
-                      <p className="mt-1 text-right text-[9.5px] text-slate-500">
-                        {form.message.length}/500
-                      </p>
-                    </div>
+          <div className="flex-1">
+            <p className="text-[12px] font-semibold text-white">
+              Monday – Saturday
+            </p>
+            <p className="mt-1 text-[11px] leading-5 text-brand-100/70">
+              Morning: 10:00 AM – 1:00 PM
+            </p>
+            <p className="text-[11px] leading-5 text-brand-100/70">
+              Evening: 5:00 PM – 8:00 PM
+            </p>
+          </div>
+        </div>
 
-                    <button
-                      type="submit"
-                      className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_16px_35px_-18px_rgba(46,16,101,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-800"
-                    >
-                      Submit Enquiry
-                      <Send
-                        className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </button>
+        <div className="flex items-start gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-brand-200">
+            <Clock className="h-4 w-4" aria-hidden="true" />
+          </span>
 
-                    <p className="mt-3 text-center text-[9.5px] leading-4 text-slate-500">
-                      No data is stored or sent to a server. To confirm an
-                      appointment, call or WhatsApp the clinic after submitting.
-                    </p>
-                  </form>
-                </>
-              )}
-            </div>
-          </Reveal>
+          <div className="flex-1">
+            <p className="text-[12px] font-semibold text-white">Sunday</p>
+            <p className="mt-1 text-[11px] leading-5 text-brand-100/70">
+              Morning: 10:00 AM – 1:00 PM
+            </p>
+            <p className="text-[11px] leading-5 text-brand-100/70">
+              Evening: Closed
+            </p>
+          </div>
+        </div>
+      </div>
 
-          <Reveal delay={120}>
-            <div className="relative overflow-hidden rounded-[2rem] bg-brand-900 p-6 text-white shadow-[0_30px_80px_-45px_rgba(30,10,70,0.9)] sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 text-white/[0.055]"
-              >
-                <ToothMark className="h-52 w-52 rotate-12" />
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-brand-700/30 blur-3xl"
+      <div className="mt-7 space-y-3">
+        <a
+          href="tel:+919742376208"
+          className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-white/15"
+        >
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          Call the Clinic
+        </a>
+
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0e7a4d] px-5 py-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0a6340]"
+        >
+          <WhatsAppIcon className="h-4 w-4" />
+          WhatsApp the Clinic
+        </a>
+      </div>
+    </div>
+  </div>
+</Reveal>
+
+
+          
+<Reveal delay={120}>
+  <div className="rounded-[2rem] border border-brand-900/10 bg-white p-5 shadow-[0_25px_70px_-50px_rgba(46,16,101,0.6)] sm:p-7 lg:p-8">
+    {submitted ? (
+      <div className="flex min-h-[540px] flex-col justify-center rounded-[1.5rem] bg-emerald-50/70 p-5 sm:p-8">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-emerald-600 shadow-sm ring-1 ring-emerald-600/10">
+          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+        </span>
+
+        <h3 className="mt-5 font-display text-[2.1rem] leading-tight text-brand-950">
+          Thank you, {submitted.firstName}.
+        </h3>
+        <p className="mt-2.5 max-w-md text-[13px] leading-6 text-slate-600">
+          Your enquiry has been validated in the browser. Nothing was sent to
+          a server — to confirm your appointment, send these details on
+          WhatsApp or call the clinic.
+        </p>
+
+        <dl className="mt-5 space-y-2 rounded-2xl border border-emerald-700/10 bg-white p-4 text-[12px]">
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-slate-500">Preferred date</dt>
+            <dd className="font-semibold text-brand-950">{submitted.date}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-slate-500">Treatment</dt>
+            <dd className="text-right font-semibold text-brand-950">
+              {submitted.treatment}
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-slate-500">Phone</dt>
+            <dd className="font-semibold text-brand-950">{submitted.phone}</dd>
+          </div>
+        </dl>
+
+        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+          <a
+            href={submitted.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0e7a4d] px-5 py-3.5 text-[12.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a6340]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Send details on WhatsApp
+          </a>
+          <a
+            href="tel:+919742376208"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-900/10 bg-white px-5 py-3.5 text-[12.5px] font-semibold text-brand-900 transition-colors hover:bg-brand-50"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            Call clinic
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={resetForm}
+          className="mt-5 self-start text-[11px] font-semibold text-brand-900/70 underline decoration-brand-900/20 underline-offset-4 transition-colors hover:text-brand-900"
+        >
+          Make another enquiry
+        </button>
+      </div>
+    ) : (
+      <>
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-brand-900/[0.07] pb-5">
+          <div>
+            <h3 className="font-display text-[1.9rem] leading-none text-brand-950">
+              Appointment enquiry
+            </h3>
+            <p className="mt-2 text-[12px] text-slate-500">
+              Share a few details and we’ll help you find a time.
+            </p>
+          </div>
+          <span className="rounded-full bg-brand-50 px-3 py-1.5 text-[8.5px] font-bold uppercase tracking-[0.14em] text-brand-800">
+            Frontend only
+          </span>
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="mt-6"
+          aria-label="Appointment enquiry form"
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id="contact-name" label="Patient Name" error={errors.name}>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                value={form.name}
+                onChange={(event) => updateField('name', event.target.value)}
+                autoComplete="name"
+                placeholder="Your full name"
+                maxLength={60}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                className={fieldClasses(Boolean(errors.name))}
               />
+            </Field>
 
+            <Field id="contact-phone" label="Phone Number" error={errors.phone}>
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                value={form.phone}
+                onChange={(event) => updateField('phone', event.target.value)}
+                autoComplete="tel"
+                placeholder="10-digit mobile number"
+                maxLength={16}
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                className={fieldClasses(Boolean(errors.phone))}
+              />
+            </Field>
+
+            <Field id="contact-date" label="Preferred Date" error={errors.date}>
+              <input
+                id="contact-date"
+                name="date"
+                type="date"
+                min={today}
+                value={form.date}
+                onChange={(event) => updateField('date', event.target.value)}
+                aria-invalid={Boolean(errors.date)}
+                aria-describedby={errors.date ? 'contact-date-error' : undefined}
+                className={fieldClasses(Boolean(errors.date))}
+              />
+            </Field>
+
+            <Field
+              id="contact-treatment"
+              label="Treatment / Consultation"
+              error={errors.treatment}
+            >
               <div className="relative">
-                <span className="flex items-center gap-3">
-                  <span className="h-px w-7 bg-brand-300/60" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-200">
-                    Visit us
-                  </span>
-                </span>
-
-                <h3 className="mt-4 font-display text-[2.2rem] leading-tight text-white">
-                  Al Shifa Dental Clinic
-                </h3>
-                <p className="mt-2 text-[12px] leading-5 text-brand-100/60">
-                  Gentle, personal dental care in the heart of Hosur.
-                </p>
-
-                <div className="mt-7 space-y-5">
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-brand-200">
-                      <MapPin className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div className="text-[12.5px] leading-6 text-brand-100/80">
-                      <p>{clinic.address.line1}</p>
-                      <p>{clinic.address.line2}</p>
-                      <p>{clinic.address.line3}</p>
-                      <p>{clinic.address.line4}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-brand-200">
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div className="space-y-1.5">
-                      <a
-                        href={`tel:+91${clinic.phonePrimary}`}
-                        className="block text-[13px] font-semibold text-white transition-colors hover:text-brand-200"
-                      >
-                        {clinic.phonePrimaryDisplay}
-                      </a>
-                      <a
-                        href={`tel:+91${clinic.phoneSecondary}`}
-                        className="block text-[13px] font-semibold text-white transition-colors hover:text-brand-200"
-                      >
-                        {clinic.phoneSecondaryDisplay}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-brand-200">
-                      <Clock className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div className="text-[11.5px] leading-5 text-brand-100/70">
-                      <p>Monday – Saturday · 10 AM – 1 PM &amp; 5 – 8 PM</p>
-                      <p>Sunday · 10 AM – 1 PM</p>
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#0e7a4d] px-5 py-3.5 text-[12.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0a6340]"
+                <select
+                  id="contact-treatment"
+                  name="treatment"
+                  value={form.treatment}
+                  onChange={(event) => updateField('treatment', event.target.value)}
+                  aria-invalid={Boolean(errors.treatment)}
+                  aria-describedby={
+                    errors.treatment ? 'contact-treatment-error' : undefined
+                  }
+                  className={`${fieldClasses(Boolean(errors.treatment))} appearance-none pr-10 ${
+                    form.treatment ? '' : 'text-slate-500'
+                  }`}
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  WhatsApp the clinic
-                </a>
-
-                <a
-                  href={directionsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group mt-4 inline-flex items-center gap-2 text-[11px] font-semibold text-brand-200 transition-colors hover:text-white"
-                >
-                  Get directions on Google Maps
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
+                  <option value="">Select a treatment</option>
+                  {treatmentOptions.map((treatment) => (
+                    <option key={treatment} value={treatment}>
+                      {treatment}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-900/40"
+                  aria-hidden="true"
+                />
               </div>
-            </div>
+            </Field>
+          </div>
 
-            <div className="mt-4 flex items-start gap-3 rounded-[1.5rem] border border-brand-900/10 bg-white p-5 shadow-[0_16px_45px_-38px_rgba(46,16,101,0.5)]">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-[12px] font-bold text-brand-950">
-                  Prefer to speak with us?
-                </p>
-                <p className="mt-1 text-[11px] leading-5 text-slate-500">
-                  Call either number during visiting hours and our team will
-                  help you find an appointment.
-                </p>
-              </div>
-            </div>
-          </Reveal>
+          <div className="mt-4">
+            <Field
+              id="contact-message"
+              label="Message"
+              optional
+              error={errors.message}
+              hint="Tell us anything that would help us prepare for your visit."
+            >
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                value={form.message}
+                onChange={(event) => updateField('message', event.target.value)}
+                placeholder="Optional message"
+                maxLength={500}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={
+                  errors.message ? 'contact-message-error' : 'contact-message-hint'
+                }
+                className={`${fieldClasses(Boolean(errors.message))} resize-none`}
+              />
+            </Field>
+            <p className="mt-1 text-right text-[9.5px] text-slate-500">
+              {form.message.length}/500
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_16px_35px_-18px_rgba(46,16,101,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-800"
+          >
+            Submit Enquiry
+            <Send
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </button>
+
+          <p className="mt-3 text-center text-[9.5px] leading-4 text-slate-500">
+            No data is stored or sent to a server. To confirm an appointment,
+            call or WhatsApp the clinic after submitting.
+          </p>
+        </form>
+      </>
+    )}
+  </div>
+</Reveal>
+
         </div>
       </div>
     </section>

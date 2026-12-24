@@ -72,12 +72,8 @@ export default function Services({ onBook }) {
                   <img
                     src={service.image}
                     alt={service.alt}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
                     loading="lazy"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-brand-950/60 via-brand-950/5 to-transparent"
                   />
 
                   <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-brand-900 shadow-sm backdrop-blur">

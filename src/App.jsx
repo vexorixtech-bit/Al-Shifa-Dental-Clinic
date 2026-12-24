@@ -9,7 +9,6 @@ import MapSection from './sections/MapSection'
 import Reviews from './sections/Reviews'
 import Services from './sections/Services'
 import Technology from './sections/Technology'
-import VisitingHours from './sections/VisitingHours'
 
 export default function App() {
   const contactRef = useRef(null)
@@ -31,7 +30,6 @@ export default function App() {
         <Services onBook={handleBookTreatment} />
         <Technology />
         <Reviews />
-        <VisitingHours />
         <Contact ref={contactRef} />
         <MapSection />
       </main>

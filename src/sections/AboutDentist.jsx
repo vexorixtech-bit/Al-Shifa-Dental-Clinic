@@ -158,7 +158,7 @@ export default function AboutDentist() {
               <div className="relative overflow-hidden rounded-[2.25rem] bg-brand-100 shadow-[0_40px_80px_-40px_rgba(46,16,101,0.45)] ring-1 ring-brand-900/5 sm:rounded-[2.75rem]">
                 {/* Temporary stock portrait — replace with Dr. Anisa's clinic photograph. */}
                 <img
-                  src="/images/dentist.jpg"
+                  src="/images/dentist.jpeg"
                   alt="Portrait placeholder for Dr. Anisa"
                   className="aspect-[4/5] w-full object-cover object-center"
                   loading="lazy"
