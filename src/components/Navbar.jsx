@@ -173,11 +173,11 @@ export default function Navbar() {
         {menuOpen ? (
           <div
             id="mobile-menu"
-            className="animate-menu-in max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-brand-900/10 bg-white lg:hidden"
+            className="animate-menu-in max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-brand-900/10 bg-white lg:hidden"
           >
             <div className="mx-auto w-full max-w-[1600px] px-5 py-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
               <nav aria-label="Mobile" className="flex flex-col">
-                {navLinks.map((link, index) => {
+                {navLinks.map((link) => {
                   const isActive = activeSection === link.href.slice(1)
                   return (
                     <a
@@ -185,16 +185,11 @@ export default function Navbar() {
                       href={link.href}
                       onClick={closeMenu}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`flex items-center justify-between border-b border-brand-900/5 py-3.5 text-sm font-semibold transition-colors ${
+                      className={`flex min-h-11 items-center justify-between border-b border-brand-900/5 py-3.5 text-sm font-semibold transition-colors ${
                         isActive ? 'text-brand-900' : 'text-brand-950/65'
                       }`}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="font-mono text-[10px] text-brand-400">
-                          0{index + 1}
-                        </span>
-                        {link.label}
-                      </span>
+                      <span>{link.label}</span>
                       <ArrowUpRight
                         className="h-4 w-4 text-brand-400"
                         aria-hidden="true"
@@ -207,7 +202,7 @@ export default function Navbar() {
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 <a
                   href="tel:+919742376208"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-900/10 bg-white px-4 py-3 text-xs font-semibold text-brand-900 transition-colors hover:bg-brand-50"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-brand-900/10 bg-white px-4 py-3 text-xs font-semibold text-brand-900 transition-colors hover:bg-brand-50"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call us
@@ -216,7 +211,7 @@ export default function Navbar() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0e7a4d] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#0a6340]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0e7a4d] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#0a6340]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   WhatsApp
@@ -226,7 +221,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={closeMenu}
-                className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+                className="mt-2.5 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
               >
                 Book Appointment
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

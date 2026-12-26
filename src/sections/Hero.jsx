@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { CalendarDays } from 'lucide-react'
 import { getClinicStatus } from '../data/clinic'
 
 const heroImages = [
@@ -38,21 +38,11 @@ export default function Hero() {
     return () => clearInterval(timer)
   }, [])
 
-  const previousSlide = () => {
-    setActiveSlide((current) =>
-      current === 0 ? heroImages.length - 1 : current - 1,
-    )
-  }
-
-  const nextSlide = () => {
-    setActiveSlide((current) => (current + 1) % heroImages.length)
-  }
-
   return (
     <section
       id="home"
       aria-label="Al Shifa Dental Clinic"
-      className="relative h-[calc(100svh-80px)] min-h-[320px] w-full overflow-hidden bg-brand-100"
+      className="relative h-[clamp(480px,68svh,600px)] min-h-[320px] w-full overflow-hidden bg-brand-100 sm:h-[calc(100svh-73px)] lg:h-[calc(100svh-109px)]"
     >
       {heroImages.map((image, index) => (
         <img
@@ -60,7 +50,7 @@ export default function Hero() {
           src={image.src}
           alt={image.alt}
           fetchPriority={index === 0 ? 'high' : 'auto'}
-          className={`absolute left-1/2 top-0 h-full w-[90%] -translate-x-1/2 object-cover object-center transition-opacity duration-1000 ease-in-out ${
+          className={`absolute left-0 top-1/2 h-auto max-h-full w-full -translate-y-1/2 object-contain object-center transition-opacity duration-1000 ease-in-out lg:left-1/2 lg:top-0 lg:h-full lg:max-h-none lg:w-[90%] lg:-translate-x-1/2 lg:translate-y-0 lg:object-cover lg:object-center ${
             activeSlide === index
               ? 'z-[1] opacity-100'
               : 'z-0 opacity-0'
@@ -86,43 +76,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Previous Button */}
-      <button
-        type="button"
-        onClick={previousSlide}
-        aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-800 shadow-lg transition hover:bg-white sm:left-6 sm:h-12 sm:w-12"
-      >
-        <ChevronLeft className="h-6 w-6" />
-      </button>
 
-      {/* Next Button */}
-      <button
-        type="button"
-        onClick={nextSlide}
-        aria-label="Next slide"
-        className="absolute right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-800 shadow-lg transition hover:bg-white sm:right-6 sm:h-12 sm:w-12"
-      >
-        <ChevronRight className="h-6 w-6" />
-      </button>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3">
-        {heroImages.map((image, index) => (
-          <button
-            key={image.src}
-            type="button"
-            onClick={() => setActiveSlide(index)}
-            aria-label={`Go to slide ${index + 1}`}
-            aria-current={activeSlide === index ? 'true' : undefined}
-            className={`h-2.5 rounded-full transition-all duration-300 ${
-              activeSlide === index
-                ? 'w-7 bg-brand-700'
-                : 'w-2.5 bg-white/90 hover:bg-white'
-            }`}
-          />
-        ))}
-      </div>
     </section>
   )
 }

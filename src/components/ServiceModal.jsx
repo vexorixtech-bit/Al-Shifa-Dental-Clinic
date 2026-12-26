@@ -61,7 +61,7 @@ export default function ServiceModal({ service, onClose, onBook }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="service-modal-title"
-        className="animate-modal-in relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] bg-white shadow-[0_40px_100px_-30px_rgba(0,0,0,0.55)] sm:rounded-[2rem]"
+        className="animate-modal-in relative max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] rounded-t-[2rem] bg-white shadow-[0_40px_100px_-30px_rgba(0,0,0,0.55)] sm:max-h-[92vh] sm:rounded-[2rem]"
       >
         <div className="relative aspect-[16/9] overflow-hidden bg-brand-100">
           <img
@@ -79,7 +79,7 @@ export default function ServiceModal({ service, onClose, onBook }) {
             type="button"
             onClick={onClose}
             aria-label="Close service details"
-            className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-900 shadow-lg backdrop-blur transition-colors hover:bg-white"
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-brand-900 shadow-lg backdrop-blur transition-colors hover:bg-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -130,7 +130,7 @@ export default function ServiceModal({ service, onClose, onBook }) {
             </Button>
             <a
               href="tel:+919742376208"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-900/10 px-5 py-3 text-[12.5px] font-semibold text-brand-900 transition-colors hover:bg-brand-50"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-brand-900/10 px-5 py-3 text-[12.5px] font-semibold text-brand-900 transition-colors hover:bg-brand-50"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               Call clinic

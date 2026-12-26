@@ -421,7 +421,7 @@ const Contact = forwardRef(function Contact(_props, ref) {
       </div>
     ) : (
       <>
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-brand-900/[0.07] pb-5">
+        <div className="border-b border-brand-900/[0.07] pb-5">
           <div>
             <h3 className="font-display text-[1.9rem] leading-none text-brand-950">
               Appointment enquiry
@@ -430,9 +430,6 @@ const Contact = forwardRef(function Contact(_props, ref) {
               Share a few details and we’ll help you find a time.
             </p>
           </div>
-          <span className="rounded-full bg-brand-50 px-3 py-1.5 text-[8.5px] font-bold uppercase tracking-[0.14em] text-brand-800">
-            Frontend only
-          </span>
         </div>
 
         <form
@@ -504,9 +501,11 @@ const Contact = forwardRef(function Contact(_props, ref) {
                   aria-describedby={
                     errors.treatment ? 'contact-treatment-error' : undefined
                   }
-                  className={`${fieldClasses(Boolean(errors.treatment))} appearance-none pr-10 ${
-                    form.treatment ? '' : 'text-slate-500'
-                  }`}
+                  className={`w-full min-w-0 appearance-none rounded-xl border bg-[#fbfaff] py-3 pl-3 pr-9 text-[12px] text-brand-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] transition focus:outline-none focus:ring-4 sm:pl-4 sm:pr-10 sm:text-[13px] ${
+                    errors.treatment
+                      ? 'border-rose-300 focus:border-rose-400 focus:ring-rose-100'
+                      : 'border-brand-900/10 focus:border-brand-500 focus:ring-brand-100'
+                  } ${form.treatment ? '' : 'text-slate-500'}`}
                 >
                   <option value="">Select a treatment</option>
                   {treatmentOptions.map((treatment) => (
@@ -516,7 +515,7 @@ const Contact = forwardRef(function Contact(_props, ref) {
                   ))}
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-900/40"
+                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-900/40 sm:right-4"
                   aria-hidden="true"
                 />
               </div>

@@ -95,7 +95,7 @@ export default function Services({ onBook }) {
                       type="button"
                       onClick={() => setActiveService(service)}
                       aria-haspopup="dialog"
-                      className="group/more inline-flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.17em] text-brand-900"
+                      className="group/more inline-flex min-h-11 items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.17em] text-brand-900"
                     >
                       More
                       <span className="grid h-8 w-8 place-items-center rounded-full border border-brand-900/15 transition-all duration-300 group-hover/more:border-brand-900 group-hover/more:bg-brand-900 group-hover/more:text-white">
