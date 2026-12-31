@@ -150,7 +150,9 @@ export const visitingHours = [
 
 export const whatsappHref = `https://wa.me/${clinic.whatsappNumber}?text=${encodeURIComponent(clinic.whatsappMessage)}`
 
-export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(clinic.address.mapQuery)}&output=embed`
+// Google Maps "Share -> Embed a map" URL (exact generated iframe src for Al Shifa Dental Clinic, Hosur).
+export const mapEmbedUrl =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.6558875781197!2d77.8239029!3d12.7358575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae7197a2951c33%3A0xc5ec1e6b46087a45!2sAl%20Shifa%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1798680763595!5m2!1sen!2sin'
 
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clinic.address.mapQuery)}`
 

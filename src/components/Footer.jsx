@@ -30,8 +30,8 @@ export default function Footer() {
         <ToothMark className="h-80 w-80 -rotate-12" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 pt-16 pb-10 sm:px-8 lg:px-10 xl:px-14 2xl:px-16 lg:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.35fr_0.7fr_1fr] lg:gap-16">
+      <div className="relative mx-auto w-full max-w-[1600px] px-5 pt-12 pb-8 sm:px-8 lg:px-10 lg:pt-20 lg:pb-10 xl:px-14 2xl:px-16">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.7fr_1fr] lg:gap-16">
           <div>
             <Logo tone="light" />
             <p className="mt-5 max-w-sm text-[12.5px] leading-6 text-brand-100/60">
@@ -89,22 +89,6 @@ export default function Footer() {
 
             <div className="mt-5 space-y-4">
               <div className="flex items-start gap-3">
-                <MapPin
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-300"
-                  aria-hidden="true"
-                />
-                <address className="text-[11.5px] leading-5 text-brand-100/60 not-italic">
-                  {clinic.address.line1}
-                  <br />
-                  {clinic.address.line2}
-                  <br />
-                  {clinic.address.line3}
-                  <br />
-                  {clinic.address.line4}
-                </address>
-              </div>
-
-              <div className="flex items-start gap-3">
                 <Phone
                   className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-300"
                   aria-hidden="true"
@@ -139,11 +123,12 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[10.5px] text-brand-100/60">
-            © {year} Al Shifa Dental Clinic. All rights reserved.
-          </p>
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          <div className="flex flex-col gap-1 text-[10.5px] text-brand-100/60 sm:flex-row sm:items-center sm:gap-3">
+            <p>© {year} Al Shifa Dental Clinic. All rights reserved.</p>
+            <span className="hidden text-brand-100/30 sm:inline" aria-hidden="true">|</span>
+            <p>Developed by Vexorix Technologies</p>
+          </div>
 
           <div className="flex items-center gap-5">
             <span className="text-[9.5px] font-medium uppercase tracking-[0.16em] text-brand-100/55">
